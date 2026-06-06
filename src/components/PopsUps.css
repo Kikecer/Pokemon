@@ -1,0 +1,63 @@
+/* src/components/PopUps.css */
+.popup-side-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end; /* Alinea a la derecha */
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.popup-side {
+  background: white;
+  width: 320px;
+  height: 100%;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: slideInRight 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  border-left: 6px solid #ffcb05;
+}
+
+.popup-side-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+}
+
+.popup-side-close:hover {
+  color: #cc0000;
+}
+
+.popup-side-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #333;
+  padding: 40px 20px;
+  word-break: break-word;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}

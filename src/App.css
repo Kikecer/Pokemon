@@ -1,0 +1,621 @@
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+
+
+/* ========== VARIABLES GLOBALES ========== */
+:root {
+  --primary: #ffcb05;
+  --primary-dark: #f5b700;
+  --secondary: #2c6e9e;
+  --secondary-dark: #1a4b6e;
+  --background: #f8f9fc;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --error: #e53e3e;
+  --success: #38a169;
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+  --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --border-radius: 24px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== RESET Y BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--gradient-bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+body {
+  background-image: url('https://wallpapers.com/images/hd/pokemon-funny-pictures-1920-x-1080-prmwujdjc5bxacn5.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== TÍTULO PRINCIPAL ========== */
+h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, #ffcb05 0%, #f5b700 50%, #ff9a00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+  animation: fadeSlideDown 0.6s ease;
+}
+
+/* ========== BARRA DE BÚSQUEDA ========== */
+input {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 2rem auto;
+  display: block;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 60px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  font-weight: 500;
+  color: var(--text);
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 203, 5, 0.5), var(--shadow-lg);
+  transform: scale(1.02);
+  background: white;
+}
+
+input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ========== MENSAJES (carga, sin resultados) ========== */
+h2 {
+  text-align: center;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 40px;
+  margin: 1rem auto;
+  box-shadow: var(--shadow-sm);
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+/* ========== GRID DE POKÉMON ========== */
+.lista-pokemon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+/* ========== TARJETA DE POKÉMON ========== */
+.card {
+  background: var(--surface);
+  border-radius: var(--border-radius);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(0px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+  height: 8px;
+}
+
+.card h3 {
+  text-transform: capitalize;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+  color: var(--secondary-dark);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  transition: var(--transition);
+  filter: drop-shadow(2px 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.card p {
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+.card p:first-of-type {
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: #fef4e0;
+  display: inline-block;
+  padding: 0.2rem 1rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+}
+
+.card p:last-of-type {
+  background: #eef2ff;
+  border-radius: 30px;
+  padding: 0.3rem 0.8rem;
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+
+/* ========== MODAL DE DETALLE ========== */
+.detalle-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  animation: fadeIn 0.2s ease;
+}
+
+.detalle {
+  background: var(--surface);
+  border-radius: 2rem;
+  padding: 2rem;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 203, 5, 0.3);
+}
+
+.cerrar-detalle {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: #f0f0f0;
+  border: none;
+  font-size: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #666;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cerrar-detalle:hover {
+  background: var(--error);
+  color: white;
+  transform: scale(1.1);
+}
+
+.detalle h2 {
+  text-transform: capitalize;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  color: var(--secondary-dark);
+}
+
+.detalle img {
+  margin: 1rem 0;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+}
+
+.detalle p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+/* ========== POPUP LATERAL MODERNO ========== */
+.popup-lateral-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.popup-lateral {
+  background: white;
+  width: 360px;
+  height: 100%;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: slideInRight 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  border-left: 8px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-lateral-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: #f0f0f0;
+  border: none;
+  font-size: 1.8rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #555;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-lateral-close:hover {
+  background: var(--error);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.popup-lateral-contenido {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 2rem;
+  word-break: break-word;
+  background: linear-gradient(145deg, #ffffff, #faf9fe);
+}
+
+.popup-lateral-contenido p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ========== ANIMACIONES ========== */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .lista-pokemon {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .card img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+  }
+
+  .popup-lateral {
+    width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .detalle {
+    padding: 1.5rem;
+  }
+
+  .detalle h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ========== SCROLLBAR BONITA ========== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+}
