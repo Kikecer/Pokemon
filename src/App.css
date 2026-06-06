@@ -224,6 +224,7 @@ body {
   background-image: url('https://wallpapers.com/images/hd/pokemon-funny-pictures-1920-x-1080-prmwujdjc5bxacn5.jpg');
   background-size: cover;
   background-attachment: fixed;
+  background-position: center;
 }
 
 .container {
